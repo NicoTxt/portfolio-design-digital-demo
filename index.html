@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Caio Motta Studio — Design Digital, Interfaces, Motion &amp; Heurísticas de UX</title>
+  <meta name="description" content="Portfólio interativo demonstrando design digital editorial, sistemas de interface, animações coreografadas, leis de UX (Fitts, Hick, Gestalt) e as 10 Heurísticas de Nielsen na prática.">
+  <meta name="theme-color" content="#F6F4EF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141413'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23F6F4EF'%3EM%3C/text%3E%3C/svg%3E">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Caio Motta Studio — Design Digital &amp; Sistemas Interativos">
+  <meta property="og:description" content="Projetos selecionados, laboratório vivo de leis de UX, microinterações 60fps e modo Raio-X de arquitetura de interface.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Fraunces (Optical Display Serif), Plus Jakarta Sans (Neo-Grotesk), JetBrains Mono (Specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <!-- Preloader Curtain -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__top">
+      <span>CAIO MOTTA STUDIO · PORTFOLIO DEMO</span>
+      <span>SÃO PAULO · BR</span>
+    </div>
+    <div class="preloader__center">
+      <span class="preloader__wordmark">Design com intenção.</span>
+      <span class="preloader__count" id="preloader-count">000</span>
+    </div>
+    <div class="preloader__bottom">
+      <span>GRID 8PT · WCAG AAA · 60FPS MOTION</span>
+      <span>CARREGANDO SISTEMA…</span>
+    </div>
+  </div>
+
+  <!-- Custom Magnetic Cursor -->
+  <div class="cursor-follower" id="cursor-follower" aria-hidden="true">
+    <div class="cursor-follower__dot">
+      <span class="cursor-follower__label" id="cursor-label"></span>
+    </div>
+  </div>
+
+  <!-- Scroll Reading Progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- X-Ray Active Indicator Banner -->
+  <div class="xray-banner" id="xray-banner" role="status" aria-live="polite">
+    MODO RAIO-X ATIVO — Inspecionando anatomia de grid, alvos da Lei de Fitts, contraste WCAG e heurísticas aplicadas diretamente nesta página.
+  </div>
+
+  <!-- Sticky Architectural Header -->
+  <header class="site-header" id="site-header" data-xray="Header · 72px · Lei de Jakob">
+    <div class="container site-header__inner">
+      <a href="#topo" class="brand" id="brand-home" aria-label="Caio Motta Studio — Início">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span>Caio Motta</span>
+        <span class="brand__meta">/ Design Digital &amp; UX</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="nav__link" href="#projetos">Projetos</a>
+        <a class="nav__link" href="#laboratorio">Laboratório UX</a>
+        <a class="nav__link" href="#heuristicas">10 Heurísticas</a>
+        <a class="nav__link" href="#microinteracoes">Microinterações</a>
+        <a class="nav__link" href="#sistema">Design System</a>
+        <a class="nav__link" href="#processo">Processo</a>
+        <a class="nav__link" href="#contato">Contato</a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="ctrl-btn ctrl-btn--xray"
+          id="btn-xray"
+          aria-pressed="false"
+          title="Revelar anotações de grid, contraste e heurísticas na página"
+        >
+          <span aria-hidden="true">⊞</span>
+          <span>Raio-X</span>
+        </button>
+
+        <button
+          type="button"
+          class="ctrl-btn"
+          id="btn-motion"
+          aria-pressed="false"
+          title="Alternar modo de movimento reduzido (WCAG 2.3.3)"
+        >
+          <span id="motion-label">Motion: On</span>
+        </button>
+
+        <button
+          type="button"
+          class="ctrl-btn ctrl-btn--icon"
+          id="btn-theme"
+          aria-label="Alternar tema claro e escuro"
+          title="Alternar tema claro e escuro"
+        >
+          <span id="theme-icon" aria-hidden="true">◐</span>
+        </button>
+
+        <button
+          type="button"
+          class="ctrl-btn ctrl-btn--icon menu-toggle"
+          id="btn-menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Abrir menu de navegação"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#projetos">01 · Projetos Selecionados</a>
+      <a href="#laboratorio">02 · Laboratório de Leis de UX</a>
+      <a href="#heuristicas">03 · 10 Heurísticas de Nielsen</a>
+      <a href="#microinteracoes">04 · Anatomia de Microinterações</a>
+      <a href="#sistema">05 · Design System Vivo</a>
+      <a href="#processo">06 · Processo Criativo</a>
+      <a href="#contato">07 · Iniciar Projeto</a>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- ================================================================
+         01. HERO — Editorial Kinetic Stage
+         ================================================================ -->
+    <section class="hero" id="topo" aria-labelledby="hero-title">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero__inner">
+        <div class="hero__meta-bar" data-xray="Meta Bar · Status &amp; Contexto (Heurística #1)">
+          <div class="hero__meta-group">
+            <span>PORTFÓLIO DEMONSTRATIVO · EDIÇÃO 2026</span>
+            <span>SÃO PAULO, BR · <strong id="sp-clock">--:--:-- BRT</strong></span>
+          </div>
+          <div class="hero__meta-group">
+            <span>DISPONÍVEL PARA PROJETOS Q2/Q3</span>
+            <span id="hero-contrast-label">CONTRASTE 17.2:1 · AAA</span>
+          </div>
+        </div>
+
+        <h1 class="hero__headline" id="hero-title" data-xray="H1 Único · Tracking -0.045em · Fluid clamp()">
+          <span class="reveal-line"><span class="reveal-line__inner">Interfaces que</span></span>
+          <span class="reveal-line"><span class="reveal-line__inner">unem <em>rigor humano</em></span></span>
+          <span class="reveal-line"><span class="reveal-line__inner">e movimento vivo.</span></span>
+        </h1>
+
+        <div class="hero__footer">
+          <div>
+            <p class="hero__lead">
+              Design digital, websites autorais e sistemas de produto moldados por
+              psicologia cognitiva, heurísticas de usabilidade e microinterações táteis a 60fps.
+              Ative o <strong>Modo Raio-X</strong> no topo para inspecionar a arquitetura viva desta própria página.
+            </p>
+            <div class="hero__actions" data-xray="CTAs · Alvos 50px (Lei de Fitts)">
+              <a href="#projetos" class="btn btn--primary magnetic" id="cta-projetos" data-cursor="Explorar">
+                <span>Explorar projetos</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+              <a href="#laboratorio" class="btn btn--secondary magnetic" id="cta-lab" data-cursor="Testar">
+                <span>Testar Laboratório de UX</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero__spec-card" aria-label="Especificações de ofício" data-xray="Card Spec · Hierarquia 2 Colunas">
+            <div class="hero__spec-row">
+              <span class="hero__spec-key">DISCIPLINAS</span>
+              <span class="hero__spec-val">Web Editorial · Product · Motion</span>
+            </div>
+            <div class="hero__spec-row">
+              <span class="hero__spec-key">FUNDAMENTOS</span>
+              <span class="hero__spec-val">Nielsen · Fitts · Hick · Gestalt</span>
+            </div>
+            <div class="hero__spec-row">
+              <span class="hero__spec-key">ENGENHARIA UI</span>
+              <span class="hero__spec-val">Tokens · WCAG AAA · 60fps GPU</span>
+            </div>
+            <div class="hero__spec-row">
+              <span class="hero__spec-key">INTERAÇÃO</span>
+              <span class="hero__spec-val">Mova o cursor sobre o palco ↑</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Editorial Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee-track">
+        <span class="marquee__item">Heurísticas de Nielsen <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Lei de Fitts &amp; Ergonomia <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Arquitetura de Informação <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Tipografia Fluida Modular <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Microinterações 60fps <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Acessibilidade WCAG AAA <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Princípios da Gestalt <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Design Systems Escaláveis <span class="marquee__sep">✦</span></span>
+        <!-- Duplicated seamlessly for infinite track -->
+        <span class="marquee__item">Heurísticas de Nielsen <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Lei de Fitts &amp; Ergonomia <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Arquitetura de Informação <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Tipografia Fluida Modular <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Microinterações 60fps <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Acessibilidade WCAG AAA <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Princípios da Gestalt <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Design Systems Escaláveis <span class="marquee__sep">✦</span></span>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         02. SELECTED WORKS — Case Studies with Modal & Before/After Slider
+         ================================================================ -->
+    <section class="section" id="projetos" aria-labelledby="projetos-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__index">01</span> Obras Selecionadas</p>
+            <h2 class="section-title" id="projetos-title">
+              Estudos de caso onde <em>estética</em> acelera resultados.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Cada projeto abaixo combina direção de arte sob medida com auditoria heurística rigorosa.
+            Clique em qualquer obra para abrir o estudo completo e arrastar o comparador <strong>Antes × Depois</strong>.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por disciplina" data-xray="Filtro · 4 Categorias (Lei de Hick)">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Todos (5)</button>
+          <button type="button" class="filter-btn" data-filter="ecommerce" role="tab" aria-selected="false">Web &amp; E-commerce</button>
+          <button type="button" class="filter-btn" data-filter="product" role="tab" aria-selected="false">Produto &amp; Design System</button>
+          <button type="button" class="filter-btn" data-filter="editorial" role="tab" aria-selected="false">Editorial</button>
+        </div>
+
+        <div class="works-grid" id="works-grid">
+          <!-- Populated dynamically from js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03. INTERACTIVE UX LAWS & HEURISTICS LAB
+         ================================================================ -->
+    <section class="section section--elevated" id="laboratorio" aria-labelledby="lab-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__index">02</span> Laboratório Vivo de UX</p>
+            <h2 class="section-title" id="lab-title">
+              Não apenas teoria: <em>experimente</em> as leis do design.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Designers falam sobre Lei de Fitts, Carga Cognitiva, Gestalt, Curvas de Física e Contraste WCAG.
+            Aqui você testa cada princípio interativamente com medições em tempo real.
+          </p>
+        </div>
+
+        <div class="lab-shell" data-reveal data-xray="Lab Interativo · 5 Experimentos Práticos">
+          <div class="lab-tabs" role="tablist" aria-label="Experimentos de UX">
+            <button type="button" class="lab-tab" id="tab-fitts" role="tab" aria-selected="true" aria-controls="panel-fitts">
+              <span class="lab-tab__num">01</span> Lei de Fitts
+            </button>
+            <button type="button" class="lab-tab" id="tab-hick" role="tab" aria-selected="false" aria-controls="panel-hick">
+              <span class="lab-tab__num">02</span> Lei de Hick-Hyman
+            </button>
+            <button type="button" class="lab-tab" id="tab-gestalt" role="tab" aria-selected="false" aria-controls="panel-gestalt">
+              <span class="lab-tab__num">03</span> Princípios da Gestalt
+            </button>
+            <button type="button" class="lab-tab" id="tab-motion" role="tab" aria-selected="false" aria-controls="panel-motion">
+              <span class="lab-tab__num">04</span> Curvas &amp; Física Spring
+            </button>
+            <button type="button" class="lab-tab" id="tab-wcag" role="tab" aria-selected="false" aria-controls="panel-wcag">
+              <span class="lab-tab__num">05</span> WCAG &amp; Escala Modular
+            </button>
+          </div>
+
+          <!-- Panel 1: Fitts's Law -->
+          <div class="lab-panel is-active" id="panel-fitts" role="tabpanel" aria-labelledby="tab-fitts">
+            <div class="lab-grid">
+              <div class="lab-copy">
+                <h3>Lei de Fitts</h3>
+                <p>
+                  O tempo necessário para alcançar um alvo cresce com a distância (<em>D</em>) e diminui conforme o tamanho do alvo (<em>W</em>).
+                  Por isso botões primários precisam de área generosa (mínimo 44×44px) e proximidade contextual.
+                </p>
+                <div class="formula-box">
+                  ID = log₂(D / W + 1)
+                  <span class="formula-box__sub">Formulação de Shannon · Índice de Dificuldade em bits</span>
+                </div>
+                <div class="range-field">
+                  <div class="range-field__head">
+                    <label for="fitts-size">Tamanho do alvo (W)</label>
+                    <span id="fitts-size-val">56px (Ergonômico)</span>
+                  </div>
+                  <input type="range" id="fitts-size" min="22" max="92" value="56">
+                </div>
+                <p style="margin-top: 16px;" class="mono">
+                  Dica: teste com 24px (difícil) e depois com 72px (imediato) e compare seu tempo médio abaixo.
+                </p>
+              </div>
+
+              <div class="lab-stage">
+                <div class="fitts-arena" id="fitts-arena" data-cursor="Clicar">
+                  <button type="button" class="fitts-target" id="fitts-target" style="left: 50%; top: 50%; width: 56px; height: 56px;">
+                    ALVO
+                  </button>
+                </div>
+                <div class="fitts-stats">
+                  <div class="stat-tile">
+                    <span class="stat-tile__label">Último Tempo</span>
+                    <span class="stat-tile__value" id="fitts-last">-- ms</span>
+                  </div>
+                  <div class="stat-tile">
+                    <span class="stat-tile__label">Índice (ID)</span>
+                    <span class="stat-tile__value" id="fitts-id">-- bits</span>
+                  </div>
+                  <div class="stat-tile">
+                    <span class="stat-tile__label">Média (Acertos)</span>
+                    <span class="stat-tile__value" id="fitts-avg">-- ms</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Hick-Hyman Law -->
+          <div class="lab-panel" id="panel-hick" role="tabpanel" aria-labelledby="tab-hick">
+            <div class="lab-grid">
+              <div class="lab-copy">
+                <h3>Lei de Hick-Hyman</h3>
+                <p>
+                  Quanto maior o número de escolhas sem estrutura, maior o tempo logarítmico de decisão.
+                  Agrupar opções semanticamente (<em>Chunking</em>) e usar divulgação progressiva reduz a latência cognitiva drasticamente.
+                </p>
+                <div class="formula-box">
+                  RT = a + b · log₂(n + 1)
+                  <span class="formula-box__sub">RT: tempo de reação · n: número de alternativas equiprováveis</span>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn--secondary" id="hick-mode-chaos">Modo Caos (16 soltos)</button>
+                  <button type="button" class="btn btn--primary" id="hick-mode-chunked">Modo Agrupado (4 grupos)</button>
+                </div>
+              </div>
+
+              <div class="lab-stage">
+                <div class="hick-toolbar">
+                  <div class="hick-prompt">Encontre e clique em: <strong id="hick-target-word">Exportar SVG</strong></div>
+                  <div class="mono" id="hick-timer">0.00s</div>
+                </div>
+                <div id="hick-arena" class="hick-grid hick-grid--chaos"></div>
+                <div class="fitts-stats">
+                  <div class="stat-tile">
+                    <span class="stat-tile__label">Tempo no Caos</span>
+                    <span class="stat-tile__value" id="hick-best-chaos">-- s</span>
+                  </div>
+                  <div class="stat-tile">
+                    <span class="stat-tile__label">Tempo Agrupado</span>
+                    <span class="stat-tile__value" id="hick-best-chunked">-- s</span>
+                  </div>
+                  <div class="stat-tile">
+                    <span class="stat-tile__label">Ganho Cognitivo</span>
+                    <span class="stat-tile__value" id="hick-gain">--</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Gestalt Principles in Motion -->
+          <div class="lab-panel" id="panel-gestalt" role="tabpanel" aria-labelledby="tab-gestalt">
+            <div class="lab-grid">
+              <div class="lab-copy">
+                <h3>Princípios da Gestalt</h3>
+                <p>
+                  O cérebro humano não processa pixels isolados — ele busca padrões, agrupamentos e continuidade automaticamente.
+                  Clique nos princípios ao lado e observe os mesmos 16 elementos se reorganizarem para criar novos significados visuais.
+                </p>
+                <div class="gestalt-controls" role="group" aria-label="Selecionar princípio da Gestalt">
+                  <button type="button" class="ctrl-btn" data-gestalt="proximity" aria-pressed="true">Proximidade</button>
+                  <button type="button" class="ctrl-btn" data-gestalt="similarity" aria-pressed="false">Similaridade</button>
+                  <button type="button" class="ctrl-btn" data-gestalt="continuity" aria-pressed="false">Continuidade</button>
+                  <button type="button" class="ctrl-btn" data-gestalt="closure" aria-pressed="false">Fechamento</button>
+                  <button type="button" class="ctrl-btn" data-gestalt="figure" aria-pressed="false">Figura-Fundo</button>
+                </div>
+              </div>
+
+              <div class="lab-stage">
+                <div class="gestalt-canvas" id="gestalt-canvas" aria-label="Demonstração animada da Gestalt"></div>
+                <p class="gestalt-caption" id="gestalt-caption">
+                  <strong>Proximidade:</strong> elementos próximos são percebidos como pertencentes ao mesmo grupo funcional — eliminando a necessidade de bordas e caixas excessivas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Motion & Spring Physics -->
+          <div class="lab-panel" id="panel-motion" role="tabpanel" aria-labelledby="tab-motion">
+            <div class="lab-grid">
+              <div class="lab-copy">
+                <h3>Coreografia &amp; Curvas de Física</h3>
+                <p>
+                  Animações lineares parecem mecânicas porque nada na natureza se move com velocidade constante.
+                  Curvas <em>ease-out exponenciais</em> e <em>molas (spring)</em> comunicam massa, velocidade e resposta imediata ao gesto humano.
+                </p>
+                <div class="motion-presets" role="group" aria-label="Selecionar curva de animação">
+                  <button type="button" class="ctrl-btn" data-curve="linear" aria-pressed="false">Linear (Robótico)</button>
+                  <button type="button" class="ctrl-btn" data-curve="expo" aria-pressed="true">Expo Out (Responsivo)</button>
+                  <button type="button" class="ctrl-btn" data-curve="spring" aria-pressed="false">Spring (Tátil)</button>
+                  <button type="button" class="ctrl-btn" data-curve="anticipate" aria-pressed="false">Antecipação</button>
+                </div>
+                <div style="margin-top: 18px;">
+                  <button type="button" class="btn btn--primary" id="btn-trigger-motion">Disparar Animação ↻</button>
+                </div>
+              </div>
+
+              <div class="lab-stage">
+                <div class="motion-track" id="motion-track">
+                  <div class="motion-rail"></div>
+                  <div class="motion-puck" id="motion-puck">UI</div>
+                </div>
+                <div class="motion-graph-wrap">
+                  <svg class="motion-svg" id="motion-svg" viewBox="0 0 180 130" aria-label="Gráfico da curva de tempo">
+                    <line x1="20" y1="110" x2="160" y2="110" stroke="currentColor" opacity="0.2" />
+                    <line x1="20" y1="20" x2="20" y2="110" stroke="currentColor" opacity="0.2" />
+                    <path id="motion-curve-path" d="M20,110 C42,20 62,20 160,20" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+                  </svg>
+                  <div>
+                    <div class="mono" id="motion-curve-code" style="color: var(--accent); margin-bottom: 6px;">cubic-bezier(0.16, 1, 0.3, 1)</div>
+                    <p id="motion-curve-desc" style="font-size: 0.88rem; color: var(--ink-secondary);">
+                      <strong>Expo Out:</strong> arranca com alta energia e desacelera suavemente até repousar — ideal para entradas de modais, drawers e resposta a cliques.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 5: WCAG Contrast & Modular Type Scale -->
+          <div class="lab-panel" id="panel-wcag" role="tabpanel" aria-labelledby="tab-wcag">
+            <div class="lab-grid">
+              <div class="lab-copy">
+                <h3>Contraste WCAG &amp; Escala Modular</h3>
+                <p>
+                  Legibilidade não é gosto pessoal — é matemática de luminância relativa e proporção harmônica.
+                  Teste combinações reais de contraste e ajuste a razão modular da tipografia ao vivo.
+                </p>
+
+                <div class="wcag-controls">
+                  <div>
+                    <span class="mono" style="display:block; margin-bottom: 8px;">COMBINAÇÃO DE CORES</span>
+                    <div class="wcag-swatches" id="wcag-swatches">
+                      <button type="button" class="swatch-pill is-active" data-bg="#F6F4EF" data-fg="#141413">
+                        <span class="swatch-dot" style="background:#141413"></span> Alabaster + Ink
+                      </button>
+                      <button type="button" class="swatch-pill" data-bg="#F6F4EF" data-fg="#C93D24">
+                        <span class="swatch-dot" style="background:#C93D24"></span> Alabaster + Vermilion
+                      </button>
+                      <button type="button" class="swatch-pill" data-bg="#121210" data-fg="#F2EFE8">
+                        <span class="swatch-dot" style="background:#F2EFE8"></span> Obsidian + Bone
+                      </button>
+                      <button type="button" class="swatch-pill" data-bg="#ECE8DF" data-fg="#A8A399">
+                        <span class="swatch-dot" style="background:#A8A399"></span> Baixo Contraste (Erro)
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="range-field">
+                    <div class="range-field__head">
+                      <label for="type-ratio">Razão da Escala Tipográfica</label>
+                      <span id="type-ratio-val">1.333 · Quarta Perfeita</span>
+                    </div>
+                    <input type="range" id="type-ratio" min="1.125" max="1.618" step="0.001" value="1.333">
+                  </div>
+                </div>
+              </div>
+
+              <div class="lab-stage">
+                <div class="wcag-preview" id="wcag-preview" style="background:#F6F4EF; color:#141413;">
+                  <div class="wcag-badges" id="wcag-badges">
+                    <span class="badge-grade badge-grade--pass" id="wcag-ratio-badge">17.2:1</span>
+                    <span class="badge-grade badge-grade--pass" id="wcag-aa">AA Normal ✓</span>
+                    <span class="badge-grade badge-grade--pass" id="wcag-aaa">AAA Normal ✓</span>
+                  </div>
+                  <div id="wcag-sample-h" style="font-family: var(--font-display); font-style: italic; line-height: 1.08; letter-spacing: -0.025em; font-size: 2.36rem;">
+                    Tipografia é a voz visível da arquitetura digital.
+                  </div>
+                  <p id="wcag-sample-p" style="font-size: 1rem; line-height: 1.6;">
+                    Comprimento de linha ideal entre 50 e 75 caracteres, contraste auditado e ritmo vertical múltiplo de 8pt garantem conforto em leituras longas.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04. THE 10 HEURISTICS OF NIELSEN — Interactive Encyclopedia
+         ================================================================ -->
+    <section class="section" id="heuristicas" aria-labelledby="heuristicas-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__index">03</span> Fundamentos de Usabilidade</p>
+            <h2 class="section-title" id="heuristicas-title">
+              As 10 Heurísticas de <em>Jakob Nielsen</em>, em ação.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Abra cada heurística para consultar o princípio, como aplicá-lo em produtos reais e interagir com uma
+            <strong>micro-demonstração funcional</strong> embutida.
+          </p>
+        </div>
+
+        <div class="heuristics-list" id="heuristics-list" data-xray="Acordeão Semântico · ARIA Expanded">
+          <!-- Populated dynamically from js/data.js with live interactive micro-demos -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05. MICROINTERACTIONS ANATOMY — 6 Tactile Playable Demos
+         ================================================================ -->
+    <section class="micro-section" id="microinteracoes" aria-labelledby="micro-title">
+      <div class="container micro-sticky-wrap">
+        <div class="section-header" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__index">04</span> Coreografia &amp; Tato Digital</p>
+            <h2 class="section-title" id="micro-title">
+              Anatomia das <em>microinterações</em>.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Os detalhes invisíveis que transformam um software frio em uma ferramenta prazerosa.
+            Clique, arraste e interaja com cada um dos seis estudos abaixo.
+          </p>
+        </div>
+
+        <div class="micro-track" data-reveal>
+          <!-- 1. Tactile Spring Switch -->
+          <article class="micro-card" data-xray="Spring Physics · Squash &amp; Stretch">
+            <div class="micro-card__head">
+              <span>MICRO 01</span>
+              <span>PHYSICS</span>
+            </div>
+            <div class="micro-card__stage">
+              <button type="button" class="tactile-switch" id="demo-switch" role="switch" aria-checked="false" aria-label="Alternar interruptor tátil">
+                <span class="tactile-switch__thumb"></span>
+              </button>
+            </div>
+            <div>
+              <h3 class="micro-card__title">Interruptor Tátil Spring</h3>
+              <p class="micro-card__desc">Segure o clique: o botão alonga antes de soltar (princípio clássico de <em>Squash &amp; Stretch</em> da Disney aplicado à UI).</p>
+            </div>
+          </article>
+
+          <!-- 2. Morphing Action Button -->
+          <article class="micro-card" data-xray="Heurística #1 · Feedback Inline">
+            <div class="micro-card__head">
+              <span>MICRO 02</span>
+              <span>STATE MORPH</span>
+            </div>
+            <div class="micro-card__stage">
+              <button type="button" class="morph-btn" id="demo-morph-btn">Publicar Protótipo</button>
+            </div>
+            <div>
+              <h3 class="micro-card__title">Botão com Transição de Estado</h3>
+              <p class="micro-card__desc">Mantém o foco visual do usuário no próprio ponto da ação: Idle → Processando → Confirmação sem saltos de layout.</p>
+            </div>
+          </article>
+
+          <!-- 3. Smart Skeleton Shimmer -->
+          <article class="micro-card" data-xray="Perceived Performance · Skeleton">
+            <div class="micro-card__head">
+              <span>MICRO 03</span>
+              <span>PERCEPÇÃO</span>
+            </div>
+            <div class="micro-card__stage">
+              <div class="skeleton-demo" id="demo-skeleton" role="button" tabindex="0" aria-label="Alternar carregamento de skeleton">
+                <div class="skeleton-placeholder">
+                  <div class="skel-line skel-line--title"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line skel-line--short"></div>
+                </div>
+                <div class="skeleton-real">
+                  <strong style="display:block; margin-bottom:4px;">Auditoria Concluída · 98/100</strong>
+                  <span style="font-size:0.8rem; color:var(--ink-muted);">Skeletons reduzem a percepção de espera em até 35% vs. spinners vazios. Clique para alternar.</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="micro-card__title">Skeleton → Conteúdo Real</h3>
+              <p class="micro-card__desc">Clique no cartão acima para simular carregamento progressivo com zero <em>Cumulative Layout Shift</em>.</p>
+            </div>
+          </article>
+
+          <!-- 4. Swipe to Archive -->
+          <article class="micro-card" data-xray="Gestural UI · Rubber-Band">
+            <div class="micro-card__head">
+              <span>MICRO 04</span>
+              <span>GESTURE</span>
+            </div>
+            <div class="micro-card__stage">
+              <div class="swipe-wrap" id="demo-swipe-wrap">
+                <div class="swipe-bg">✓ ARQUIVADO</div>
+                <div class="swipe-card" id="demo-swipe-card" data-cursor="Arrastar">
+                  <strong style="display:block; font-size:0.86rem;">Briefing — Redesign App</strong>
+                  <span class="mono" style="color:var(--ink-muted);">Arraste para a direita →</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="micro-card__title">Arraste com Resistência Elástica</h3>
+              <p class="micro-card__desc">Feedback físico proporcional ao gesto de arrasto com ponto de confirmação claro e recuperação instantânea.</p>
+            </div>
+          </article>
+
+          <!-- 5. Light-Tracking Surface -->
+          <article class="micro-card" data-xray="Specular Depth · Pointer Track">
+            <div class="micro-card__head">
+              <span>MICRO 05</span>
+              <span>SURFACE</span>
+            </div>
+            <div class="micro-card__stage">
+              <div class="specular-card" id="demo-specular">
+                <span class="mono" style="opacity:0.65;">KORA METAL · 04</span>
+                <span style="font-family:var(--font-display); font-style:italic; font-size:1.15rem;">Passe o cursor aqui</span>
+              </div>
+            </div>
+            <div>
+              <h3 class="micro-card__title">Luz Especular Direcional</h3>
+              <p class="micro-card__desc">Reflexo sutil acompanhando a posição do ponteiro confere materialidade física a superfícies digitais.</p>
+            </div>
+          </article>
+
+          <!-- 6. FLIP Segmented Control -->
+          <article class="micro-card" data-xray="FLIP Layout · Spring Pill">
+            <div class="micro-card__head">
+              <span>MICRO 06</span>
+              <span>FLIP UI</span>
+            </div>
+            <div class="micro-card__stage">
+              <div class="flip-segment" id="demo-flip-segment" role="tablist" aria-label="Exemplo de controle segmentado">
+                <div class="flip-segment__pill" id="demo-flip-pill"></div>
+                <button type="button" class="flip-segment__btn" data-idx="0" role="tab" aria-selected="true">Design</button>
+                <button type="button" class="flip-segment__btn" data-idx="1" role="tab" aria-selected="false">Motion</button>
+                <button type="button" class="flip-segment__btn" data-idx="2" role="tab" aria-selected="false">Código</button>
+              </div>
+            </div>
+            <div>
+              <h3 class="micro-card__title">Indicador Deslizante FLIP</h3>
+              <p class="micro-card__desc">Continuidade espacial entre abas evita que o olho perca referência ao alternar estados ou visualizações.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06. LIVING DESIGN SYSTEM & TOKENS
+         ================================================================ -->
+    <section class="section" id="sistema" aria-labelledby="sistema-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__index">05</span> Design System Vivo</p>
+            <h2 class="section-title" id="sistema-title">
+              Os <em>tokens</em> que sustentam esta própria página.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Nada aqui é arbitrário. Clique em qualquer cor para copiar o código HEX, inspecione a família tipográfica
+            e a cadência espacial de 8 pontos.
+          </p>
+        </div>
+
+        <div class="ds-grid" data-reveal>
+          <div class="ds-card ds-card--colors" data-xray="Tokens Semânticos · Click-to-Copy">
+            <span class="mono" style="color:var(--accent);">01 / PALETA EDITORIAL &amp; SEMÂNTICA</span>
+            <h3 style="font-size: var(--text-xl); margin-top: 6px; letter-spacing: -0.025em;">Cores com contraste verificado</h3>
+            <div class="token-swatches" id="token-swatches">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="ds-card ds-card--type" data-xray="Tipografia · 3 Famílias Complementares">
+            <span class="mono" style="color:var(--accent);">02 / SISTEMA TIPOGRÁFICO</span>
+            <h3 style="font-size: var(--text-xl); margin-top: 6px; letter-spacing: -0.025em;">Contraste entre serifa &amp; geometria</h3>
+            <div class="type-specimen">
+              <div class="type-row">
+                <span class="mono" style="color:var(--ink-muted);">Fraunces · Optical Serif Italic</span>
+                <div style="font-family:var(--font-display); font-style:italic; font-size:2rem; line-height:1.1; margin-top:4px;">Editorial &amp; Voz</div>
+              </div>
+              <div class="type-row">
+                <span class="mono" style="color:var(--ink-muted);">Plus Jakarta Sans · Neo-Grotesk</span>
+                <div style="font-family:var(--font-sans); font-weight:600; font-size:1.5rem; letter-spacing:-0.03em; margin-top:4px;">Clareza &amp; Estrutura</div>
+              </div>
+              <div class="type-row">
+                <span class="mono" style="color:var(--ink-muted);">JetBrains Mono · Tabular Specs</span>
+                <div style="font-family:var(--font-mono); font-size:1rem; margin-top:4px;">01 · 17.2:1 · 60fps · 8pt</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-card ds-card--spacing" data-xray="Escala Espacial · Base 8pt (4px..136px)">
+            <span class="mono" style="color:var(--accent);">03 / RITMO ESPACIAL 8PT</span>
+            <h3 style="font-size: var(--text-xl); margin-top: 6px; letter-spacing: -0.025em;">Proporção consistente do micro ao macro</h3>
+            <div class="spacing-bars">
+              <div class="spacing-bar-item"><div class="spacing-bar-item__block" style="height:8px;"></div><span class="mono">--space-2 · 8px</span></div>
+              <div class="spacing-bar-item"><div class="spacing-bar-item__block" style="height:16px;"></div><span class="mono">--space-4 · 16px</span></div>
+              <div class="spacing-bar-item"><div class="spacing-bar-item__block" style="height:24px;"></div><span class="mono">--space-5 · 24px</span></div>
+              <div class="spacing-bar-item"><div class="spacing-bar-item__block" style="height:32px;"></div><span class="mono">--space-6 · 32px</span></div>
+              <div class="spacing-bar-item"><div class="spacing-bar-item__block" style="height:48px;"></div><span class="mono">--space-7 · 48px</span></div>
+              <div class="spacing-bar-item"><div class="spacing-bar-item__block" style="height:64px;"></div><span class="mono">--space-8 · 64px</span></div>
+              <div class="spacing-bar-item"><div class="spacing-bar-item__block" style="height:96px;"></div><span class="mono">--space-9 · 96px</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         07. CREATIVE PROCESS — Scroll-Linked SVG Timeline
+         ================================================================ -->
+    <section class="section section--elevated" id="processo" aria-labelledby="processo-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__index">06</span> Metodologia</p>
+            <h2 class="section-title" id="processo-title">
+              Do <em>discovery</em> ao handoff em código.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Role a seção para acompanhar o fluxo contínuo: cada etapa valida hipóteses antes de investir horas de desenvolvimento.
+          </p>
+        </div>
+
+        <div class="process-wrap" id="process-wrap">
+          <div class="process-rail" aria-hidden="true">
+            <svg class="process-svg" viewBox="0 0 40 1000" preserveAspectRatio="none">
+              <path d="M20 0 L20 1000" stroke="var(--ink-hairline)" stroke-width="2" fill="none" />
+              <path id="process-line-active" d="M20 0 L20 1000" stroke="var(--accent)" stroke-width="3" fill="none" />
+            </svg>
+          </div>
+
+          <div class="process-steps">
+            <article class="process-step" data-reveal>
+              <div>
+                <span class="process-step__num">ETAPA 01</span>
+                <h3 class="process-step__title">Imersão, Pesquisa &amp; JTBD</h3>
+              </div>
+              <div>
+                <p class="process-step__desc">Entrevistas com usuários, auditoria heurística do produto atual, mapeamento de dores e definição de métricas-norte (North Star &amp; HEART).</p>
+                <div class="tag-row">
+                  <span class="tag">Jobs To Be Done</span>
+                  <span class="tag">Auditoria Nielsen</span>
+                  <span class="tag">Benchmarking</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="process-step" data-reveal>
+              <div>
+                <span class="process-step__num">ETAPA 02</span>
+                <h3 class="process-step__title">Arquitetura de Informação &amp; Fluxos</h3>
+              </div>
+              <div>
+                <p class="process-step__desc">Organização da hierarquia respeitando Lei de Hick, Lei de Jakob e modelos mentais reais. Wireflows enxutos para validar jornadas críticas.</p>
+                <div class="tag-row">
+                  <span class="tag">Card Sorting</span>
+                  <span class="tag">Wireflows</span>
+                  <span class="tag">Arquitetura</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="process-step" data-reveal>
+              <div>
+                <span class="process-step__num">ETAPA 03</span>
+                <h3 class="process-step__title">Direção de Arte &amp; Sistema Visual</h3>
+              </div>
+              <div>
+                <p class="process-step__desc">Exploração de identidade digital, tipografia fluida, paletas com contraste auditado (AA/AAA) e biblioteca de componentes governada por tokens.</p>
+                <div class="tag-row">
+                  <span class="tag">Grid Suíço</span>
+                  <span class="tag">Design Tokens</span>
+                  <span class="tag">WCAG 2.2</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="process-step" data-reveal>
+              <div>
+                <span class="process-step__num">ETAPA 04</span>
+                <h3 class="process-step__title">Coreografia de Motion &amp; Protótipo Vivo</h3>
+              </div>
+              <div>
+                <p class="process-step__desc">Especificação de curvas de aceleração, microinterações, transições espaciais e estados de carregamento testados diretamente no navegador real.</p>
+                <div class="tag-row">
+                  <span class="tag">Spring Physics</span>
+                  <span class="tag">60fps GPU</span>
+                  <span class="tag">Reduced Motion</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="process-step" data-reveal>
+              <div>
+                <span class="process-step__num">ETAPA 05</span>
+                <h3 class="process-step__title">Testes de Usabilidade &amp; Handoff</h3>
+              </div>
+              <div>
+                <p class="process-step__desc">Validação com usuários reais, refinamento de microcopy, revisão de implementação junto à engenharia e documentação viva pronta para escalar.</p>
+                <div class="tag-row">
+                  <span class="tag">Usability Testing</span>
+                  <span class="tag">Design QA</span>
+                  <span class="tag">CSS/Tokens</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         08. IMPACT METRICS, AWARDS & TESTIMONIALS
+         ================================================================ -->
+    <section class="section" id="reconhecimento" aria-labelledby="reconhecimento-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__index">07</span> Impacto &amp; Reconhecimento</p>
+            <h2 class="section-title" id="reconhecimento-title">
+              Números que validam o <em>ofício</em>.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Indicadores fictícios demonstrativos de como apresentar provas sociais, resultados de negócio e reconhecimentos sem poluição visual.
+          </p>
+        </div>
+
+        <div class="metrics-band" data-reveal>
+          <div class="kpi-card">
+            <div class="kpi-card__num" data-counter="42" data-suffix="+">0</div>
+            <span class="kpi-card__label">Produtos &amp; sites lançados</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__num" data-counter="38" data-prefix="+" data-suffix="%">0</div>
+            <span class="kpi-card__label">Ganho médio de conversão</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__num" data-counter="148" data-suffix="">0</div>
+            <span class="kpi-card__label">Tokens em Design Systems</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__num" data-counter="12" data-suffix="">0</div>
+            <span class="kpi-card__label">Prêmios &amp; menções globais</span>
+          </div>
+        </div>
+
+        <div class="awards-testimonials" data-reveal>
+          <div>
+            <p class="eyebrow">Prêmios &amp; Seleções</p>
+            <div class="awards-list" id="awards-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="testimonial-box" aria-live="polite" data-xray="Carrossel Editorial · Controle Manual">
+            <div>
+              <span class="mono" style="color:var(--accent);" id="testimonial-project">VESPERA AUDIO</span>
+              <blockquote class="testimonial-quote" id="testimonial-quote" style="margin-top: 16px;"></blockquote>
+            </div>
+            <div class="testimonial-footer">
+              <div>
+                <strong id="testimonial-author" style="display:block;"></strong>
+                <span id="testimonial-role" class="mono" style="color:var(--ink-muted);"></span>
+              </div>
+              <div class="testimonial-controls">
+                <button type="button" class="ctrl-btn ctrl-btn--icon" id="btn-prev-quote" aria-label="Depoimento anterior">←</button>
+                <button type="button" class="ctrl-btn ctrl-btn--icon" id="btn-next-quote" aria-label="Próximo depoimento">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         09. INTERACTIVE CONTACT BRIEF (Nielsen #5 & #9)
+         ================================================================ -->
+    <section class="section section--elevated" id="contato" aria-labelledby="contato-title">
+      <div class="container">
+        <div class="contact-grid">
+          <div data-reveal>
+            <p class="eyebrow"><span class="eyebrow__index">08</span> Novo Projeto</p>
+            <h2 class="section-title" id="contato-title">
+              Vamos desenhar algo <em>memorável</em> juntos?
+            </h2>
+            <p class="section-lead" style="margin-top: var(--space-4);">
+              Este formulário demonstra prevenção ativa de erros (Heurística #5), feedback construtivo inline (Heurística #9)
+              e seleção de escopo sem fricção. Nenhum dado é enviado a servidores externos — é uma demonstração interativa.
+            </p>
+
+            <div style="margin-top: var(--space-6); display:grid; gap: var(--space-3);">
+              <span class="mono" style="color:var(--ink-muted);">CONTATO DIRETO (DEMO)</span>
+              <div style="display:flex; flex-wrap:wrap; gap: 10px; align-items:center;">
+                <strong style="font-size: var(--text-xl); letter-spacing:-0.02em;">ola@caiomotta.design</strong>
+                <button type="button" class="btn btn--ghost" id="btn-copy-email">Copiar e-mail</button>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate data-reveal data-xray="Form · Heurísticas #5 e #9">
+            <div class="field">
+              <label class="field__label" for="input-name">
+                <span>Seu nome</span>
+                <span class="field__hint">Obrigatório</span>
+              </label>
+              <input class="field__input" id="input-name" name="name" type="text" placeholder="Ex.: Marina Albuquerque" autocomplete="name" required>
+              <span class="field__msg" id="msg-name"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="input-email">
+                <span>E-mail de trabalho</span>
+                <span class="field__hint">Validação gentil em tempo real</span>
+              </label>
+              <input class="field__input" id="input-email" name="email" type="email" placeholder="marina@empresa.com" autocomplete="email" required>
+              <span class="field__msg" id="msg-email"></span>
+            </div>
+
+            <div class="field">
+              <span class="field__label">
+                <span>Escopo desejado</span>
+                <span class="field__hint">Selecione um ou mais</span>
+              </span>
+              <div class="scope-pills" id="scope-pills">
+                <button type="button" class="scope-pill" aria-pressed="true">Website Editorial</button>
+                <button type="button" class="scope-pill" aria-pressed="false">Design System</button>
+                <button type="button" class="scope-pill" aria-pressed="false">Auditoria UX</button>
+                <button type="button" class="scope-pill" aria-pressed="false">Product Design</button>
+                <button type="button" class="scope-pill" aria-pressed="false">Motion &amp; Interação</button>
+              </div>
+            </div>
+
+            <div class="range-field">
+              <div class="range-field__head">
+                <label for="input-budget">Investimento estimado</label>
+                <strong id="budget-val" style="color:var(--ink);">R$ 35.000 — R$ 55.000</strong>
+              </div>
+              <input type="range" id="input-budget" min="1" max="4" step="1" value="2">
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="input-brief">
+                <span>Contexto breve</span>
+                <span class="field__hint" id="brief-count">0 / 280</span>
+              </label>
+              <textarea class="field__input" id="input-brief" rows="3" maxlength="280" placeholder="Qual desafio de produto, marca ou conversão você quer resolver?"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary magnetic" id="btn-submit-form">
+              <span>Enviar briefing demonstrativo</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </button>
+
+            <div class="form-success" id="form-success" role="status" aria-live="polite">
+              <strong>Briefing simulado recebido com sucesso.</strong>
+              <span style="font-size:0.88rem; color:var(--ink-secondary);">
+                Em um portfólio real, aqui o visitante receberia confirmação por e-mail e um resumo de próximos passos (Efeito Pico-Fim).
+              </span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Architectural Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <span class="mono" style="opacity:0.65; display:block; margin-bottom:12px;">CAIO MOTTA STUDIO · DEMO INTERATIVA</span>
+          <div class="footer-giant">Craft &amp; Clareza.</div>
+        </div>
+        <button type="button" class="back-top-btn magnetic" id="btn-back-top" aria-label="Voltar ao topo da página" title="Voltar ao topo">
+          ↑
+        </button>
+      </div>
+      <div class="footer-bottom">
+        <span>Portfólio demonstrativo de Design Digital, Web, Animações e Heurísticas · Publicado via GitHub Pages</span>
+        <span>HTML5 · CSS Custom Properties · Vanilla JS · 0 Dependências Pesadas</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Drawer / Mobile Bottom Sheet Modal -->
+  <div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-drawer" id="modal-drawer">
+      <div class="modal-sheet-handle" aria-hidden="true"><span></span></div>
+      <div class="modal-head">
+        <span class="mono" id="modal-meta">ESTUDO DE CASO</span>
+        <button type="button" class="ctrl-btn" id="btn-close-modal" aria-label="Fechar estudo de caso">Fechar ✕</button>
+      </div>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Native-Feeling Mobile Bottom Navigation Dock (Thumb Zone / Fitts's Law) -->
+  <nav class="mobile-dock" id="mobile-dock" aria-label="Navegação rápida mobile">
+    <a class="mobile-dock__item is-active" href="#projetos">
+      <span class="mobile-dock__icon" aria-hidden="true">◫</span>
+      <span>Projetos</span>
+    </a>
+    <a class="mobile-dock__item" href="#laboratorio">
+      <span class="mobile-dock__icon" aria-hidden="true">◎</span>
+      <span>Lab UX</span>
+    </a>
+    <a class="mobile-dock__item" href="#heuristicas">
+      <span class="mobile-dock__icon" aria-hidden="true">10</span>
+      <span>Heur.</span>
+    </a>
+    <a class="mobile-dock__item" href="#microinteracoes">
+      <span class="mobile-dock__icon" aria-hidden="true">✦</span>
+      <span>Micro</span>
+    </a>
+    <a class="mobile-dock__item" href="#contato">
+      <span class="mobile-dock__icon" aria-hidden="true">↗</span>
+      <span>Contato</span>
+    </a>
+  </nav>
+
+  <!-- Live Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+    <button type="button" class="toast__action" id="toast-action" style="display:none;"></button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+/* ==========================================================================
+   CAIO MOTTA STUDIO — Design System Tokens & Surface Architecture
+   Editorial Swiss + Warm Architectural Alabaster / Deep Obsidian
+   ========================================================================== */
+
+:root {
+  /* Palette — Light Theme (Warm Archival Alabaster) */
+  --bg: #F6F4EF;
+  --bg-elevated: #ECE8DF;
+  --bg-subtle: #E3DED2;
+  --surface: #FCFBF8;
+  --surface-glass: rgba(246, 244, 239, 0.82);
+
+  --ink: #141413;
+  --ink-secondary: #3E3C37;
+  --ink-muted: #66635B;
+  --ink-faint: rgba(20, 20, 19, 0.12);
+  --ink-hairline: rgba(20, 20, 19, 0.1);
+
+  /* Editorial Accent — International Swiss Vermilion & Architectural Sage */
+  --accent: #C93D24;
+  --accent-hover: #A82E18;
+  --accent-soft: rgba(201, 61, 36, 0.09);
+  --accent-ink: #FCFBF8;
+
+  --sage: #27584B;
+  --sage-soft: rgba(39, 88, 75, 0.1);
+  --ochre: #9A6B2F;
+  --ochre-soft: rgba(154, 107, 47, 0.12);
+
+  /* X-Ray Mode Tokens */
+  --xray-line: rgba(201, 61, 36, 0.55);
+  --xray-fill: rgba(201, 61, 36, 0.05);
+  --xray-badge-bg: #141413;
+  --xray-badge-ink: #F6F4EF;
+
+  /* Shadows — Tactile, Warm, Layered */
+  --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.04), 0 4px 12px rgba(20, 20, 19, 0.04);
+  --shadow-md: 0 4px 12px rgba(20, 20, 19, 0.05), 0 16px 36px rgba(20, 20, 19, 0.07);
+  --shadow-lg: 0 12px 28px rgba(20, 20, 19, 0.08), 0 32px 64px rgba(20, 20, 19, 0.12);
+
+  /* Typography Families */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Typographic Scale (Modular Ratio ~1.25 - 1.333) */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+  --text-lg: clamp(1.15rem, 1.06rem + 0.4vw, 1.375rem);
+  --text-xl: clamp(1.4rem, 1.2rem + 0.85vw, 1.9rem);
+  --text-2xl: clamp(1.85rem, 1.45rem + 1.8vw, 3rem);
+  --text-3xl: clamp(2.4rem, 1.7rem + 3.2vw, 4.5rem);
+  --text-hero: clamp(2.6rem, 1.8rem + 4.2vw, 5.4rem);
+
+  /* 8pt Architectural Spacing System */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-9: 6rem;     /* 96px */
+  --space-10: 8.5rem;  /* 136px */
+
+  /* Geometry & Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Container */
+  --container-max: 1320px;
+  --gutter: clamp(1.25rem, 3.5vw, 3rem);
+
+  /* Motion Choreography Curves */
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-fast: 180ms;
+  --dur-base: 380ms;
+  --dur-slow: 720ms;
+  --dur-cinematic: 1100ms;
+
+  /* Layering */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 60;
+  --z-modal: 90;
+  --z-toast: 110;
+  --z-cursor: 130;
+  --z-preloader: 150;
+}
+
+/* Dark Theme — Warm Architectural Obsidian (Zero Purple/Neon) */
+[data-theme="dark"] {
+  --bg: #121210;
+  --bg-elevated: #1B1A17;
+  --bg-subtle: #24221E;
+  --surface: #1F1E1A;
+  --surface-glass: rgba(18, 18, 16, 0.84);
+
+  --ink: #F2EFE8;
+  --ink-secondary: #CFCAC0;
+  --ink-muted: #989388;
+  --ink-faint: rgba(242, 239, 232, 0.12);
+  --ink-hairline: rgba(242, 239, 232, 0.09);
+
+  --accent: #E86245;
+  --accent-hover: #F2795E;
+  --accent-soft: rgba(232, 98, 69, 0.14);
+  --accent-ink: #121210;
+
+  --sage: #67B29C;
+  --sage-soft: rgba(103, 178, 156, 0.13);
+  --ochre: #D9A663;
+  --ochre-soft: rgba(217, 166, 99, 0.13);
+
+  --xray-badge-bg: #F2EFE8;
+  --xray-badge-ink: #121210;
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.58);
+}
+
+/* Manual Reduced Motion Override + OS Preference */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+    --dur-cinematic: 1ms;
+  }
+}
+
+[data-motion="reduced"] {
+  --dur-fast: 1ms;
+  --dur-base: 1ms;
+  --dur-slow: 1ms;
+  --dur-cinematic: 1ms;
+}
